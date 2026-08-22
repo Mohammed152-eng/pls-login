@@ -1,0 +1,48 @@
+.Spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.Spinner-svg {
+  display: flex;
+  position: relative;
+  height: 48px;
+  width: 48px;
+}
+
+.Spinner-ellipse {
+  fill: transparent;
+  stroke: rgba(0, 0, 0, 0.3);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 20;
+
+  animation: SpinnerAnimationShow 250ms normal ease,
+    SpinnerAnimationRotation 0.6s linear infinite;
+  transition-property: opacity, transform;
+  transition-timing-function: ease;
+  transform-origin: 50% 50%;
+}
+
+@keyframes SpinnerAnimationShow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes SpinnerAnimationRotation {
+  0% {
+    transform: scaleX(-1) rotateZ(0);
+  }
+  50% {
+    transform: scaleX(-1) rotateZ(-180deg);
+  }
+  100% {
+    transform: scaleX(-1) rotateZ(-360deg);
+  }
+}
